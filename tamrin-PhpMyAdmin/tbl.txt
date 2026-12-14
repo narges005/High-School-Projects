@@ -1,0 +1,46 @@
+﻿1) فهرست ماشین های تعمیرشده را به همراه نام مالک خودرو نمایش دهید.
+
+SELECT malek_name,kh_name,kh_type,kh_pelock FROM khodro
+INNER JOIN repair on khodro.kh_id=repair.kh_id
+
+2)فهرست یک نوع ماشین تعمیرشده به همراه نام مالک خودرو نمایش دهید.
+
+SELECT kh_name, malek_name, kh_type,kh_pelock FROM khodro 
+INNER JOIN repair on khodro.kh_id=repair.kh_id 
+WHERE khodro.kh_type="کاربراتور "; 
+
+3)نام قطعاتی که برای تعمیر خودرو با شماره پلاک 123 به کار رفته نمایش دهید.
+
+SELECT khodro.malek_name, segment.seg_name, khodro.kh_name,
+khodro.kh_pelock FROM segment,khodro,repair 
+where khodro.kh_id=repair.kh_id AND 
+repair.seg_id=segment.seg_id AND khodro.kh_pelock="977"; 
+
+4)هزینه تعمیر نهایی یک خودرو را نمایش دهید.
+
+SELECT khodro.malek_name, khodro.kh_name,sum(kharid.hazine)
+FROM khodro, repair, kharid WHERE khodro.kh_id=repair.kh_id 
+AND repair.r_id= kharid.r_id AND khodro.kh_name="پژو" 
+GROUP by khodro.malek_name, khodro.kh_name; 
+
+5)فهرست تعمیرکاران را به همراه لیست مشخصات تعمیر شده توسط آن نمایش دهید.
+
+SELECT khodro.malek_name, khodro.kh_name,segment.seg_name,
+micanic.mic_name FROM khodro,segment,micanic,repair
+ WHERE khodro.kh_id=repair.kh_id AND 
+segment.seg_id=repair.seg_id AND 
+micanic.mic_id =repair.mic_id; 
+
+6)کمترین و بیشترین هزینه تعمیر برای کدام خودرو انجام می شود.
+
+SELECT khodro.kh_name, MIN(kharid.hazine), MAX(kharid.hazine) 
+from khodro,kharid,repair
+WHERE khodro.kh_id=repair.kh_id AND kharid.r_id=repair.r_id
+GROUP BY khodro.kh_name;
+
+7)کمترین و بیشترین هزینه تعمیر که هر تعمیرکار انجام داده است چقدر بوده است.
+
+SELECT micanic.mic_name, MIN(kharid.hazine), MAX(kharid.hazine)
+ from micanic,kharid,repair 
+WHERE micanic.mic_id=repair.mic_id AND kharid.r_id=repair.r_id
+ GROUP BY micanic.mic_name; 

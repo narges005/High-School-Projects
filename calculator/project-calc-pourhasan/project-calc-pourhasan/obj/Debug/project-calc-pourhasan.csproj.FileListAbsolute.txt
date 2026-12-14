@@ -1,0 +1,6 @@
+C:\Users\Sepehr Rayaneh\Desktop\New folder\project-calc-pourhasan\project-calc-pourhasan\bin\Debug\project-calc-pourhasan.exe.config
+C:\Users\Sepehr Rayaneh\Desktop\New folder\project-calc-pourhasan\project-calc-pourhasan\bin\Debug\project-calc-pourhasan.exe
+C:\Users\Sepehr Rayaneh\Desktop\New folder\project-calc-pourhasan\project-calc-pourhasan\bin\Debug\project-calc-pourhasan.pdb
+C:\Users\Sepehr Rayaneh\Desktop\New folder\project-calc-pourhasan\project-calc-pourhasan\obj\Debug\project-calc-pourhasan.csprojResolveAssemblyReference.cache
+C:\Users\Sepehr Rayaneh\Desktop\New folder\project-calc-pourhasan\project-calc-pourhasan\obj\Debug\project-calc-pourhasan.exe
+C:\Users\Sepehr Rayaneh\Desktop\New folder\project-calc-pourhasan\project-calc-pourhasan\obj\Debug\project-calc-pourhasan.pdb
